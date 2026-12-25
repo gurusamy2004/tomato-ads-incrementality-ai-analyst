@@ -1,5 +1,4 @@
 data/raw/*.csv
-data/*.duckdb
 .venv/
 __pycache__/
 .env
