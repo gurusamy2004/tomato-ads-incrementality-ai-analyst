@@ -1,0 +1,6 @@
+# Metric Decisions & Attribution Choices
+
+1. **Valid Orders**: Only orders with `LOWER(status) = 'delivered'` (768,115 orders) are included in GMV and incrementality calculations; cancelled and payment-failed orders are excluded.
+2. **Last-Touch Attribution Window**: An order is attributed to an ad click if `order_ts` occurs within **24 hours** after `click_ts` for the same `customer_id` and `restaurant_id` (42,176 attributed orders; 5.49% share).
+3. **Incrementality Baseline**: Comparing active campaign days (4.742 avg daily orders) vs. non-ad days (3.754 avg daily orders) shows a raw +26.3% lift, requiring controlled Difference-in-Differences (DiD) adjustment for selection bias, seasonality (`calendar.csv`), and restaurant baseline volume.
+4. **AI Analyst Guardrails**: The `/api/ask` endpoint enforces strict read-only DuckDB connections and blocks all DDL/DML SQL keywords (`INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, `CREATE`).
