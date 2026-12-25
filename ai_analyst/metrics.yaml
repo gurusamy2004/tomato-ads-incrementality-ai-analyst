@@ -1,0 +1,22 @@
+metrics:
+  gmv:
+    description: Total food items value of delivered orders in INR
+    sql: "SUM(items_value_inr) FROM orders WHERE LOWER(status) = 'delivered'"
+  ad_spend:
+    description: Total cost paid by restaurants for Boost ad clicks in INR
+    sql: "SUM(cost_inr) FROM ad_clicks"
+  ctr:
+    description: Click-through rate (total clicks divided by total impressions)
+    sql: "COUNT(click_id) * 100.0 / SUM(impressions)"
+  conversion_rate:
+    description: Share of Boost clicks resulting in a delivered order within 24 hours
+    sql: "converted_clicks * 100.0 / total_clicks"
+  naive_roas:
+    description: 24-hour last-touch attributed delivered GMV divided by total ad spend
+    sql: "attributed_gmv_24h / total_ad_spend"
+  incremental_roas:
+    description: Causal Difference-in-Differences incremental GMV divided by ad spend (~0.38x)
+    sql: "did_incremental_gmv / total_ad_spend"
+guardrails:
+  read_only: true
+  blocked_keywords: ["INSERT", "UPDATE", "DELETE", "DROP", "ALTER", "CREATE", "TRUNCATE"]
